@@ -1,6 +1,11 @@
 In an HTML page of a paper from Nature, the paper begins from an `<article>` node. 
 
-Under the `<article>` node, the paper from abstract to Rights and Permissions is under a  `<div >` node whose `class` attribute starts with `article-body`, e.g., `<div class="article-body clear">`. Under it, there are many `<section>` nodes, each of which has a `aria-labelledby` attribute of values like abstract, main, results, discussion, methods, references, acknowledgements, author-information, supplimentary-information, and rightslink. There may be some <iframes> nodes under the body `<div>` node as well. 
+Under the `<article>` node, the paper from Abstract to Rights and Permissions is under a  `<div >` node like this
+```html
+<div data-article-body="true" data-track-component="article body" class="article-body clear">
+``` 
+
+Under it, there are many `<section>` nodes, each of which has a `aria-labelledby` attribute of values like abstract, main, results, discussion, methods, references, acknowledgements, author-information, supplimentary-information, and rightslink. There may be some <iframes> nodes under the body `<div>` node as well. 
 
 ## Regular text paragraphs
 Under each `<section>` node, there can be multiple (grand)(grand)childern `<p>` nodes. In Nature's HTML, italic, superscript, and subscript fonts are in `<i>`, `<sup>` and `<sub>` tags. References are in `<sup>` nodes, each of which can contain multiple `<a>` nodes, like this: 
