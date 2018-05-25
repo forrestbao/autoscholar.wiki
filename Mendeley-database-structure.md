@@ -62,7 +62,7 @@ where ...
 The `where` clause here is tricky. Intuitively it should be something
 like:
 
-```
+```sql
 where FileHighlights.documentId=<ID>
 ```
 
