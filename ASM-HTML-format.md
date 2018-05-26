@@ -22,6 +22,8 @@ Note that sections and subsections share the same `id` counter.
 
 A normal (sub)section `<div>` node has only `(sub)section` as the value for the attribute `class`. But appendix-type sections, such as Acknowledgements, have more values. Alternatively, a normal (sub)section has an `id` that is `sec-[\d]+`, e.g., "sec-11", while appendix-type sections are not. Note that a subsection head is in the `<p>` node of the first paragraph. 
 
+Each `<p>` node has an `id` in the format of `p-[\d]+`. The numbering starts with 1 for the first paragraph of abstract. All figures and tables have a pid greater than the very last appendix paragraph. 
+
 # Tables and figures
 * A table is a sibling node to a normal `<p>` node under a (sub)section `<div>` node. The caption of the table is organized as follows:
 ```html
@@ -62,7 +64,7 @@ Inline equations (or maybe more equations), are rendered into images:
 The ASM-style use `<em>`, `<sub>`, and `<sup>` nodes. Bold faces are not seen yet. 
 
 # Heuristics
-* Extract all `<p>` nodes of `class="first-child"` which are captions of tables/figures. 
-* Extract all `<p>` nodes under any `<div>` that is of `class="section"`,  `class="subsection"` and/or `id` has a value `sec-[\d]+`. 
+* Normal paragraphs and captions: Extract all `<p>` nodes under any `<div>` that is of `class="section"`,  `class="subsection"` and/or `id` has a value `sec-[\d]+`. 
+* Abstract paragraphs: Among `<p>` nodes extracted, find the lowest `id`. Extract all `<p>` nodes of `id` from `p-1` to `p-THE_LOWEST_ID`
 * Keep all `<em>`, `<sub>`, and `<sup>` nodes. 
-* We may need to come back to extract section head. 
+* Section heads are preserved in `<span>` nodes. 
