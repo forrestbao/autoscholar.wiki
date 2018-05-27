@@ -4,24 +4,40 @@ Here is the breakdown of the HTML structure, with many nodes skipped between con
 * `<main id="main-content" class="main-wrapper">`
   * `<article class="main-body__content">`
      * `<section class="Abstract">`
-     * `<div id="body">`
-        1. `<section id = "Sec1">`
-        2. `<section id = "Sec2">`
+     * `<div id="body">` which contains the major text part of a paper
+        1. `<section id = "Sec1">`   which is one section 
+           1. `<div class="content">`  which are all subsections
+              1. `<section id="Sec2">`  which is one subsection 
+        2. `<section id = "Sec7">`
+     * `<section class="Notes">`
+     * `<section class="SupplimentaryMaterial">`
+     * `<section class="Bib1">`
+     * And many others, like authors and affiliations, conflict of interest, etc. 
 
-There can be multiple child `<section>` nodes under the `<div id="body">` node, whereas the Abstract is a `<section>` node as a silbling  of the `<div id="body">` node. 
+The Abstract, and many other appendix-like sections are `<section>` siblings of the `<div id="body">` node. 
+
+There can be multiple child `<section>` nodes under the `<div id="body">` node. Each of them has the `id` attribute with a value `Sec[\d]+`, e.g., Sec3, Sec1. Among them, some of the `<section>` nodes are children of others, the former of which are subsections. 
 
 Each `<section>` node breakdown as follows:
 ```html
 <section id="Sec1" tabindex="-1" class="Section1 RenderAsSection1 SectionTypeIntroduction">
    <h2 class="Heading">Introduction</h2>
    <div class="content">
-      <p class="Para">First paragraph.</p> 
-      <p class="Para">Second paragraph.</p> 
+      <p class="Para">1st paragraph. Let's <em>look at</em> method by Li et al. in
+           <span class="CitationRef"><a href="#CR39">2011</a></span> 
+      </p> 
+      <div class="Para">2nd paragraph that has a figure in it. 
+          <figure class="Figure">
+          </figure> 
+      </div> 
+      <div class="Para">3rd paragraph that has a table  in it. 
+          <div class="Table">
+          </div> 
+      </div> 
    </div>
 </section>
 ```
-
-For regular and abstract sections, the `id` attribute has a value `(Sec|Abs) [\d]+`, e.g., Sec3, Abs1. Other sections' `id` attributes can be "Notes", "SupplimentaryMaterial", "Bib1", and "authorsandaffiliations"
+Note that if a paragraph is right before a figure/table, it is not under a `<p>` node but a `<div class="Para">` node. But this `<div class="Para">` node also includes the figure/table, captions, and footnotes. This is the tricky part. Hence we extract figure/table captions/foonotes first, then delete/decompose the figure/table nodes, and then extract text remaining in the `<div class="Para">` node. 
 
 ## Figures
 
@@ -34,6 +50,7 @@ Figures are under `<figure>` nodes, each of which has only one child node `<figc
    </div>
 </figcaption>
 ```
+So far we haven't seen footnotes for figures. 
 
 ## Tables
 
@@ -61,3 +78,10 @@ where the hyperlink is on the year, not covering the author names.
 (Fig. <span class="InternalRef"><a href="#Fig2">2</a></span>)
 ```
 where the hyperlink is only on the figure/table number but not the "Fig." or "Table" part. 
+
+# Heuristics
+
+1. Extract all regular paragraphs except those right before figures/tables using `<p class="Para">` tags. 
+2. Extract all figure/table captions and footnotes using `<div class="CaptionContent">` and `<div class="TableFooter">` tags. 
+3. Remove all `<div class="Table">` and `<figure>` node. Then Extract content under `<div class="Para">` has only the paragraph right before a table/figure left (the table/figure removed in the previous step). 
+
