@@ -1,12 +1,15 @@
-Welcome to the autoscholar wiki!
+Welcome to the autoscholar's wiki!
 
 # Mendeley Database 
 [[Mendeley database structure|Mendeley-database-structure]]
 
 # PDF and HTML processing 
-## HTML processing 
-1. [[Elsevier HTML structure]]
-2. [[Nature HTML format]]
-3. [[Springer HTML format]]
-3. [[ASM HTML format]] 
-3. [[ASM HTML format]] 
+The HTML structures for full-text HTML pages from the following publishers: 
+[[Elsevier|Elsevier HTML structure]],
+[[Nature| Nature HTML format]],
+[[Springer|Springer HTML format]],
+[[ASM|ASM HTML format]], 
+[[Biomedical Central |BMC HTML format]], 
+[[NIH PubMed |Pubmed HTML format]],
+[[Wiley | Wiley HTML format]],
+[[EMBO | EMBO HTML format]].
