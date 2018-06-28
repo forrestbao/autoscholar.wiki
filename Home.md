@@ -9,3 +9,4 @@ Welcome to the autoscholar wiki!
 2. [[Nature HTML format]]
 3. [[Springer HTML format]]
 3. [[ASM HTML format]] 
+3. [[ASM HTML format]] 
