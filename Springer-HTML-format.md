@@ -78,6 +78,7 @@ where the hyperlink is on the year, not covering the author names.
 (Fig. <span class="InternalRef"><a href="#Fig2">2</a></span>)
 ```
 where the hyperlink is only on the figure/table number but not the "Fig." or "Table" part. 
+*However*, there are cases that cross-references are in <span> nodes without any attribute. 
 
 # Heuristics
 
