@@ -10,7 +10,7 @@ publishers*:
 - superscript (`<sup>`)
 - subscript (`<sub>`)
 
-## Overview
+An overview of counts of tags are summarized in the following table.
 
 | Publisher          | # i  | # b | # sup | # sub |
 |--------------------|------|-----|-------|-------|
@@ -23,10 +23,19 @@ publishers*:
 | Wiley              | 780  | 10  | 46    | 186   |
 | EMBO               | 101  | 5   | 2     | 25    |
 
-Bold is very rare, thus not included in the analysis as well as the
-feature vector.
+Conclusions (tl;dr):
 
-## detail case study
+1. bold is not a good feature for all the publishers, thus it is safe
+   to ignore in feature vector
+2. italic styling are consistent within all publishers, and tends to
+   emphasize domain specific words
+3. subscript and superscript are very similar: most are numbers, some
+   are alphabets and words. They are used to denote scientific
+   notations.
+   - notebly, superscript uses +/-/+1/-1 extensively, while subscript
+     does not
+
+## detailed case study
 
 Top 5 common italic with their counts. We can see they are pretty
 consistent, and seems to italize the special words in the domain.
