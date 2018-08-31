@@ -1,6 +1,8 @@
-#+TITLE: Feature Engineering
+# Introduction
+This writing documents the feature engineering details with examples.
 
-* Problems to think
+# General Problems
+
 - Whether to remove the words after extracting the feature
 - or retain both, and do feature selection later on
 - the same word, sometimes it italic, sometimes not
@@ -9,24 +11,76 @@
   italic should be considered in the regexp when counting
   dashed-words,
 
-#+BEGIN_EXAMPLE
+```
 ∆<i>ade3</i> ∆<i>bna2</i> ∆<i>tes1</i>
 <i>CAD1</i>
 wt-<em>acl</em>
 Δ<em>idh1/2</em>-<em>acl</em>
 <em>n</em>-butanol
-#+END_EXAMPLE
+```
 
 - segmentation: some phrase cannot break, otherwise the meaning is
   changed. E.g. et al. Sometime is matters less: e.g. "petrochemical
   replacement"
 
-* Feature Engineering
 
+# Clean up
+Authors:
+```
+(Atsumi et al. ; Curran and Alper ; Keasling ; Schirmer et al. )
 
-** Using italic styling tags
+in 2004 (Werpy and Petersen )
+
+(Bonnarme et al. )
+
+(Okabe et al. ; Tate ; Tsai et al. )
+(Alper et al. ; Blazeck and Alper ; Lee et al. ; Lerman et al. )
+(Blazeck et al. ; Karim et al. ; Mumberg et al. )
+```
+
+# Equation
+
+```
+OD<sub>600</sub> = 6.0
+(initial OD<sub>600</sub> = 6.0)
+
+<i>blue. PYC</i> = pyruvate
+carboxylase, <i>CIT</i> = citrate synthase, <i>ACO</i> = aconitase,
+and <i>CAD</i> = <i>cis</i>-aconitic acid decarboxylase
+```
+
+More examples:
+
+```
+a=bcd
+buffer (pH = 2.0) to acetonitrile
+an initial OD600 = 6.0 increased
+producing 0.27 ± 0.01 and 0.02 ± 0.01 g/g glc
+estimated from the OD550 value (OD 1 = 333 mg cdw l−1)
+Carbon distribution (%) = product-carbon moles/substrate-carbon moles × 100.
+of GBDxSH3yPDZz where x = 1 and
+replica plated on YPD+0.2 g l−1 G418, SD supplemented
+the gene (from −73 to +1684) was amplified
+was obtained from diploid HC16×HC30
+filtering criteria (ratio > 1.5 or<−1.5, and p value <0.05), a total of 384 differentially
+Values of yield are the mean±standard deviation from four independent experiments. nd=not determined.
+The values are the mean±SD of three independent experiments. G6PD=glucose-6-P dehydrogenase; PGI=glucose-6-phosphate isomerase; GPD =glycerol-3-P dehydrogenase; GPP=glycerol-3-P phosphatase; GDH=NAD+ or NADP-dependent glycerol dehydrogenase; ADH=alcohol dehydrogenase; ALD=acetaldehyde dehydrogenase. nd=not determined; bd=below detection.
+AC (adenylate charge)=(ATP+12 ADP)/AMP+ADP+ATP. nd: not determined.
+the following order: ethanol>propanol>isopropanol>butanol>isobutanol.
+titer of 37.16±0.43 mg/L (98% specificity) and
+biological replicates±standard deviation (n=3) after 96 h
+protein expressed by pTaFAR plasmid; TaFAR+ACC1
+bootstrapping from ten replicates with sample size N = 2 × 103
+production, taken as αrel = NFAEE, DSRS/NFAEE, const,
+parameter inputs, x = [x1, x2, ..., xn], affect system outputs, y(x) = [y1(x), y2(x), ..., yn(x)], where y(x) corresponds
+```
+
+# Features
+
+## Italic
 italicizing part of word:
-#+BEGIN_EXAMPLE
+
+```
 <i>cis</i>-aconitic decarboxylase gene
 10,000×<i>g</i>
 P<sub><i>HXT7</i></sub>
@@ -56,13 +110,14 @@ pBAD-<i>prpE</i>
 <i>ILV2Δ N54</i>,<i> ILV5Δ N48</i>
 pLR-<i>rfp</i>
 YPH499Δ<i>ILV1</i>-<i>kAI</i>-<i>PMsM</i>
-#+END_EXAMPLE
+```
 
-** subscript/superscript
+## subscript/superscript
+
 Subscript.  Note that the subscript seems always appear with dashed
 special words
 
-#+BEGIN_EXAMPLE
+```
 p416-UAS<sub>TEF</sub>-UAS<sub>CIT</sub>-UAS<sub>CLB</sub>-Gpd
 P<sub>GPD</sub>-CAD
 P<sub>GPD</sub>
@@ -72,10 +127,11 @@ OD<sub>550</sub>
 <sub>ETOH/sugars</sub>
 (<em>μ</em><sub>max</sub>)
 (P<sub><em>FBA1</em></sub>-<em>noxE</em>-T<sub><em>FBA1</em></sub>)
-#+END_EXAMPLE
+```
 
 chemical: =letter + <sub>\d</sub>=
-#+BEGIN_EXAMPLE
+
+```
 (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>, 7.5 g; KH<sub>2</sub>PO<sub>4</sub>, 14.4 g;
 ZnSO<sub>4</sub>·7H<sub>2</sub>O, 0.45 g;
 H<sub>2</sub>SO<sub>4</sub>
@@ -90,12 +146,11 @@ C<sub>16</sub>
 Na<sub>2</sub>MoO<sub>4</sub>·2H<sub>2</sub>O, 2.0;
 CuSO<sub>4</sub>
 MgSO<sub>4 </sub>
-#+END_EXAMPLE
-
+```
 
 superscript
 
-#+BEGIN_EXAMPLE
+```
 <i>MATa SUC2 MAL2</i>‐<i>8</i><sup>c</sup> <i>ura3</i>–<i>52 his3‐</i>Δ<i>1</i>
 Acs<sup>L641P</sup>
 <i>neo</i><sup><i>r</i></sup>
@@ -104,22 +159,21 @@ Acs<sup>L641P</sup>
 kan<sup>r</sup>
 (e14<sup>−</sup>(McrA<sup>−</sup>), <em>recA</em>1, <em>endA</em>1,
 <i>y</i> = <i>y</i><sub><i>0</i></sub>e<sup>(<i>kt</i>)</sup>
-#+END_EXAMPLE
+```
 
 superscript (number)
-#+BEGIN_EXAMPLE
+
+```
 ∼10<sup>6</sup>-fold
 22 nmol/10<sup>8</sup>
 120–150 μg/10<sup>8</sup>
 1×10<sup>7</sup> cells/ml
 1 lb/in<sup>2</sup>
-
-#+END_EXAMPLE
-
-
+```
 
 superscript (+)
-#+BEGIN_EXAMPLE
+
+```
 kanMX<sup>+</sup>
 NADP<sup>+</sup>‐dependent
 NADP<sup>+</sup>
@@ -128,10 +182,11 @@ NADPH/NADP<sup>+</sup>
 Ni<sup>2+</sup>-NTA-Agarose
 K<sup>+</sup>–HEPES
 NADH+H<sup>+</sup>
-#+END_EXAMPLE
+```
 
 superscript (-1). Note the - is non-ascii
-#+BEGIN_EXAMPLE
+
+```
 (OD 1 = 333 mg cdw l<sup>−1</sup>)
 (50 mg l<sup>−1</sup>)
 17 mg dcw l<sup>−1</sup>
@@ -147,17 +202,18 @@ superscript (-1). Note the - is non-ascii
 200 mg L<sup>−1</sup>
 1.36 ± 0.11 mg L<sup>−1</sup>
 0.11   mol (mol   glucose)<sup>−1</sup>
-#+END_EXAMPLE
+```
 
 special:
-#+BEGIN_EXAMPLE
+
+```
 Glc/leu<sup>−</sup>
 <sup>1</sup>H
-#+END_EXAMPLE
+```
 
-** Long Formula
+## Long Formula
 
-#+BEGIN_EXAMPLE
+```
 (<em>F</em><sup><em>−</em></sup><em>mcrA</em>
 Δ(<em>mrr-hsdRMS-mcrBC</em>) <em>φ</em>80<em>lacZ</em>Δ<em>M1</em>5
 Δ<em>lacX</em>74 <em>recA</em>1 <em>endA</em>1 <em>araD</em>139
@@ -169,18 +225,20 @@ Glc/leu<sup>−</sup>
 <em>relA</em>1, Δ(<em>lac-proAB</em>), [F´<em>traD</em>36
 <em>proABlaql</em><sup>q</sup><em>Z</em>Δ<em>M</em>15])
 
-#+END_EXAMPLE
+```
 
+## for short
 
-** for short
 In different places:
-#+BEGIN_EXAMPLE
+
+```
 <i>Saccharomyces cerevisiae</i>
 <i>S. cerevisiae</i>
-#+END_EXAMPLE
+```
 
 In one place, for short explicitly
-#+BEGIN_EXAMPLE
+
+```
 yeast synthetic complete (YSC)
 yeast extract peptone dextrose (YPD)
 Embden‐Meyerhof‐Parnas (EMP)
@@ -203,19 +261,21 @@ HMG‐CoA reductase (HMGR)
 dimethylallyl pyrophosphate (DMAPP)
 ribosome binding site (RBS)
 Luria–Bertani (LB)
-#+END_EXAMPLE
+```
 
 special short:
-#+BEGIN_EXAMPLE
+
+```
 l-glycerol 3-phosphate (l-G3P)
 polyhydroxybutyrate (PHB)
 acetyl phosphate (acetyl‐P)
 coenzyme A (CoA)
 human FAS (hFAS)
-#+END_EXAMPLE
+```
 
 Dot representation
-#+BEGIN_EXAMPLE
+
+```
 E. coli
 S. cerevisiae
 <i>A. terreus</i>
@@ -238,43 +298,46 @@ S. cerevisiae
 <em>T. brockii</em>
 <em>P. notoginseng</em>
 <em>P. ginseng</em>
-#+END_EXAMPLE
+```
 
-
-** Case
+## Case
 All Upper case
-#+BEGIN_EXAMPLE
+
+```
 PCR
 DNA
 MLS
 NADPH
-#+END_EXAMPLE
+```
 
 Camel case
-#+BEGIN_EXAMPLE
+
+```
 GeneJET
 SynPgPPDS
 EtOH
-#+END_EXAMPLE
+```
 
 start with lower
-#+BEGIN_EXAMPLE
-gapN
-#+END_EXAMPLE
 
-** dash-connected-words
+```
+gapN
+```
+
+## dash-connected-words
 
 All upper case
 
-#+BEGIN_EXAMPLE
+```
 YSC-URA
 YSC-URA-LEU
 YSC-URA-LEU-HIS
 ZW-PPD-A
-#+END_EXAMPLE
+```
 
 Upper and lower case
-#+BEGIN_EXAMPLE
+
+```
 CSM-Uracil
 CSM-Uracil-Leucine
 CSM-Uracil-Leucine-Histidine
@@ -284,15 +347,17 @@ PEG-LiAc
 ATP-citrate
 <i>Eco</i>RI-digested
 UGT_Panax46-59
-#+END_EXAMPLE
+```
 
 Camel case
-#+BEGIN_EXAMPLE
+
+```
 Sigma-Aldrich
-#+END_EXAMPLE
+```
 
 Lower first then upper
-#+BEGIN_EXAMPLE
+
+```
 p415-GPD
 p416-MCS-Tef
 p416-MCS-GPD
@@ -340,25 +405,26 @@ thrABC
 butyryl-CoA
 kivD-ilvD
 acetyl‐P
-#+END_EXAMPLE
+```
 
 Number first (in this case also has "comma")
-#+BEGIN_EXAMPLE
+
+```
 2,3-dioxygenase
-#+END_EXAMPLE
-
-
+```
 
 But sometimes it is something else:
-#+BEGIN_EXAMPLE
+
+```
 250-mL flasks glass bottles
 15-mL cultivation
 15-mL cultivation
-#+END_EXAMPLE
+```
 
 But sometimes it seems normal. Probably just use a dictionary to
 filter the good ones out.
-#+BEGIN_EXAMPLE
+
+```
 genome-scanning
 petroleum-based economy
 top 12 value-added chemical
@@ -372,19 +438,18 @@ re-oxidize
 myo‐inositol
 built-in M-fold
 knock-out
-#+END_EXAMPLE
-
+```
 
 Mixed with slash
-#+BEGIN_EXAMPLE
+
+```
 HK/G6P-DH
 CEN/ARS-based
-#+END_EXAMPLE
-
-
+```
 
 non-ascii dash
-#+BEGIN_EXAMPLE
+
+```
 pXP841‐hFASΔTE
 FASN‐CpFatB1
 pXP842‐hFAS‐TEII
@@ -395,12 +460,11 @@ pXP842‐hFAS‐CpFatB1
 pXP100‐FAS2
 l‐lysine
 l‐isoleucine
-#+END_EXAMPLE
-
-
+```
 
 Underline
-#+BEGIN_EXAMPLE
+
+```
 pUC_adc_ctfAB_thlA
 <em>glk_disambigR</em>
 <em>glk_R100_for</em>
@@ -408,22 +472,18 @@ RP_Snf1_KO
 FP_Opi1_KO
 (Ilv2wt + Ilv5wt + Ilv3wt)
 pKD13_uxaC_fwd
-#+END_EXAMPLE
+```
 
 plus
-#+BEGIN_EXAMPLE
+
+```
 YPD+G418
 asRNA+mRNA
-#+END_EXAMPLE
+```
 
+## slash/pattern
 
-
-
-
-
-** slash/pattern
-
-#+BEGIN_EXAMPLE
+```
 JB775/776
 
 JB944/945, JB946/947, JB948/949, JB950/951, JB952/953, JB954/955,
@@ -457,14 +517,11 @@ TCS083/pLOI297
 (S1/S2)
 HPLC/ESIMS
 EcoRI/HindIII
-#+END_EXAMPLE
+```
 
+## non-latin
 
-
-
-** non-latin
-
-#+BEGIN_EXAMPLE
+```
 ∆<i>ade3</i> ∆<i>bna2</i> ∆<i>tes1</i>
 ∆<i>fat1</i>, ∆<i>shm2</i>, and ∆<i>ade3</i>
 <i>α</i>‐santalene
@@ -479,21 +536,21 @@ adh1ΔGPD1
 α‐humulene
 α-acetolactate
 poly-β-hydroxybutyrate (PHB)
+```
 
-#+END_EXAMPLE
-
-** word + number
+## word + number
 
 lower case (also pay attention to mixed italic tags and non-latin)
-#+BEGIN_EXAMPLE
+
+```
 <i>ade3</i>, <i>bna2</i>, and <i>tes1</i>
 p416
 ∆<i>utr4</i>, ∆<i>adi1</i>, ∆<i>bna3</i>
-#+END_EXAMPLE
+```
 
 upper case
 
-#+BEGIN_EXAMPLE
+```
 <i>CAD1</i>
 G418
 BY4741
@@ -503,10 +560,11 @@ COX4
 BY4741
 SCKK005
 BY4743
-#+END_EXAMPLE
+```
 
 Mixed upper and lower
-#+BEGIN_EXAMPLE
+
+```
 Ade3p
 pLOI3951
 pIYC08
@@ -516,41 +574,39 @@ pBRThrABCR3
 UGTPg35
 CpFatB1
 O157:H7 (EDL933)
-#+END_EXAMPLE
-
-
+```
 
 middle
 
-#+BEGIN_EXAMPLE
+
+```
 DH10B
 CIT1 (YNR001C)
 PYC1 (YGL062W)
 ACO1 (YLR304C)
-#+END_EXAMPLE
+```
 
 very rarely it is just a reference number:
 
-#+BEGIN_EXAMPLE
+
+```
 accession number KJ653453
 bank of Japan accession number AB326105
 NCBI GenBank accession number NM_001183178.1
-#+END_EXAMPLE
+```
 
 special
-#+BEGIN_EXAMPLE
+
+```
 <em>idh1,2</em>
 C14:0, C16:0 and C18:0
 C16:1
 <em>idh1</em>::kan
-#+END_EXAMPLE
+```
 
+## units
 
-
-
-** units
-
-#+BEGIN_EXAMPLE
+```
 168 mg/L
 (-1)
 50 μg/ml
@@ -565,12 +621,14 @@ C16:1
 (g acetone/g glucose)
 26 gDCW/L
 (g of ethanol/g of sugars)
-#+END_EXAMPLE
+```
 
 what is that underline?
 
 More examples
-#+BEGIN_EXAMPLE
+
+
+```
 6.7 g/L
 20 g/L
 5–10 µg
@@ -688,37 +746,36 @@ pH (~7)
 94.3 g dry cell/l
 grown at 30°C and 180 rpm
 (per liter)
-#+END_EXAMPLE
-
-
+```
 
 Other notations:
-#+BEGIN_EXAMPLE
+
+```
 10,000×<i>g</i>
 99.5:0.5 ratio
-#+END_EXAMPLE
+```
 
 ratio
-#+BEGIN_EXAMPLE
+
+```
 NADPH/NADP<sup>+</sup> ratio
-#+END_EXAMPLE
+```
 
+## Number
 
-
-** Number
 floating numbers, percentage
 
-#+BEGIN_EXAMPLE
+```
 64.1 %
 100 %
 ∼30 %
-#+END_EXAMPLE
+```
 
-
-** Special
+## Special
 
 General:
-#+BEGIN_EXAMPLE
+
+```
 MITOPROP II v1.101 program
 Reference: EC: 4.1.2.9
 CEN.PK113‐11C
@@ -728,24 +785,24 @@ US8828694
 GATC<u>GAATTC</u><strong>ATG</strong>ACCAACCTACAGACTTTCGAG.
 i.d.
 in silico
-#+END_EXAMPLE
+```
 
 Special Bioinformation words. These words are not common at
 all. Should be easy to recognize. Actually most of them are around
 italic.
-#+BEGIN_EXAMPLE
+
+```
 <i>Saccharomyces cerevisiae</i>
 <i>Error bars</i>
 <i>Escherichia coli</i>
 polyhydroxybutyrate
 <i>Aspergillus nidulans</i>
 <i>Pichia stipitis</i>
-#+END_EXAMPLE
-
+```
 
 Places & Agent
 
-#+BEGIN_EXAMPLE
+```
 (Zymo Research Corporation)
 (Dionex, Sunnyvale, CA)
 Shropshire, UK
@@ -804,79 +861,18 @@ Ultrospec3000 spectrophotometer (Pharmacia Biotech, Uppsala, Sweden)
 Applikon, Delft, The Netherlands
 Supelco, Munich, Germany
 BioVision, USA
-#+END_EXAMPLE
+```
 
-#+BEGIN_EXAMPLE
+```
 Thermo Fisher Scientific
 (UV-160A, Shimadzu Europa GMBH)
 (New England Biolabs)
-#+END_EXAMPLE
+```
 
-
-
-
-** Enumeration/bulletin
-
-#+BEGIN_EXAMPLE
+## Enumeration/bulletin
+```
 (1) overexpression .. (2) sequential ..., and (3) high cell density
 fermentation.
 
 (i) (ii) (iii)
-
-#+END_EXAMPLE
-
-
-
-* Clean up
-
-Authors:
-
-#+BEGIN_EXAMPLE
-(Atsumi et al. ; Curran and Alper ; Keasling ; Schirmer et al. )
-
-in 2004 (Werpy and Petersen )
-
-(Bonnarme et al. )
-
-(Okabe et al. ; Tate ; Tsai et al. )
-(Alper et al. ; Blazeck and Alper ; Lee et al. ; Lerman et al. )
-(Blazeck et al. ; Karim et al. ; Mumberg et al. )
-#+END_EXAMPLE
-
-
-* Equations
-#+BEGIN_EXAMPLE
-OD<sub>600</sub> = 6.0
-(initial OD<sub>600</sub> = 6.0)
-
-<i>blue. PYC</i> = pyruvate
-carboxylase, <i>CIT</i> = citrate synthase, <i>ACO</i> = aconitase,
-and <i>CAD</i> = <i>cis</i>-aconitic acid decarboxylase
-#+END_EXAMPLE
-
-More examples:
-#+BEGIN_EXAMPLE
-a=bcd
-buffer (pH = 2.0) to acetonitrile
-an initial OD600 = 6.0 increased
-producing 0.27 ± 0.01 and 0.02 ± 0.01 g/g glc
-estimated from the OD550 value (OD 1 = 333 mg cdw l−1)
-Carbon distribution (%) = product-carbon moles/substrate-carbon moles × 100.
-of GBDxSH3yPDZz where x = 1 and
-replica plated on YPD+0.2 g l−1 G418, SD supplemented
-the gene (from −73 to +1684) was amplified
-was obtained from diploid HC16×HC30
-filtering criteria (ratio > 1.5 or<−1.5, and p value <0.05), a total of 384 differentially
-Values of yield are the mean±standard deviation from four independent experiments. nd=not determined.
-The values are the mean±SD of three independent experiments. G6PD=glucose-6-P dehydrogenase; PGI=glucose-6-phosphate isomerase; GPD =glycerol-3-P dehydrogenase; GPP=glycerol-3-P phosphatase; GDH=NAD+ or NADP-dependent glycerol dehydrogenase; ADH=alcohol dehydrogenase; ALD=acetaldehyde dehydrogenase. nd=not determined; bd=below detection.
-AC (adenylate charge)=(ATP+12 ADP)/AMP+ADP+ATP. nd: not determined.
-the following order: ethanol>propanol>isopropanol>butanol>isobutanol.
-titer of 37.16±0.43 mg/L (98% specificity) and
-biological replicates±standard deviation (n=3) after 96 h
-protein expressed by pTaFAR plasmid; TaFAR+ACC1
-bootstrapping from ten replicates with sample size N = 2 × 103
-production, taken as αrel = NFAEE, DSRS/NFAEE, const,
-parameter inputs, x = [x1, x2, ..., xn], affect system outputs, y(x) = [y1(x), y2(x), ..., yn(x)], where y(x) corresponds
-#+END_EXAMPLE
-
-
+```
