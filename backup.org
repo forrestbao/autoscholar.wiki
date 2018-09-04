@@ -1,0 +1,57 @@
+#+TILE: Back up document
+
+This file contains old writings that might still be useful.
+
+* Feature engineering
+
+- Whether to remove the words after extracting the feature, or retain
+  both, and do feature selection later on
+- the same word, sometimes it italic, sometimes not
+- multiple features: sometimes a word satisfies multiple features. In
+  this case, it should be counted for all of them. E.g. if italic, the
+  italic should be considered in the regexp when counting
+  dashed-words,
+- segmentation: some phrase cannot break, otherwise the meaning is
+  changed. E.g. et al. Sometime is matters less: e.g. "petrochemical
+  replacement"
+
+
+
+** Long Formula
+
+#+BEGIN_EXAMPLE
+(<em>F</em><sup><em>−</em></sup><em>mcrA</em>
+Δ(<em>mrr-hsdRMS-mcrBC</em>) <em>φ</em>80<em>lacZ</em>Δ<em>M1</em>5
+Δ<em>lacX</em>74 <em>recA</em>1 <em>endA</em>1 <em>araD</em>139
+Δ(<em>ara, leu</em>)7697 <em>galU galK
+λ</em><sup><em>−</em></sup><em>rpsL nupG</em>)
+
+<em>gyrA</em>96, <em>thi</em>-1,
+<em>hsdR</em>17(r<sub>K</sub>−m<sub>K+</sub>), <em>supE</em>44
+<em>relA</em>1, Δ(<em>lac-proAB</em>), [F´<em>traD</em>36
+<em>proABlaql</em><sup>q</sup><em>Z</em>Δ<em>M</em>15])
+#+END_EXAMPLE
+
+** Special
+
+General:
+
+#+BEGIN_EXAMPLE
+MITOPROP II v1.101 program
+Reference: EC: 4.1.2.9
+CEN.PK113‐11C
+CEN.PK 113‐11C
+US8828694
+(GAAGGAGATATACAT)
+GATC<u>GAATTC</u><strong>ATG</strong>ACCAACCTACAGACTTTCGAG.
+i.d.
+in silico
+#+END_EXAMPLE
+
+** Enumeration/bulletin
+#+BEGIN_EXAMPLE
+(1) overexpression .. (2) sequential ..., and (3) high cell density
+fermentation.
+
+(i) (ii) (iii)
+#+END_EXAMPLE
