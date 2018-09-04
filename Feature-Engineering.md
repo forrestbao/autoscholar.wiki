@@ -8,7 +8,61 @@ One thing to pay attention: there are many unicode, underline (` `)
 are replaced in preprocessing step.
 
 ## Tag features
-- Number of <i> <b> (tag features)
+As noted in [[styling tag study|Styling Tags]], we are not using bold
+`<b>` as a feature, because it is really used, and almost all uses are
+as enumeration indexes (e.g. A, B, C).
+
+For italic, we have several typical use-cases (out of a total of 5241
+uses), summarized below. We should separate them in feature vector.
+
+A scientific term:
+- `<i>Saccharomyces cerevisiae</i>`
+- `<i>S. cerevisiae</i>`
+- `<i>Aspergillus nidulans</i>`
+
+a reference "name" to some scitific code:
+- `∆<i>ade3</i>`
+- `Δ<em>idh1/2</em>`
+- `<i>MET22</i>`
+- `<em>idh1</em>`
+
+sometimes just a single alphabet or number or sign:
+- `<i>1</i>`
+- `<i>r</i>`
+- `<i>+</i>`
+- `<i>.</i>`
+- `<i>α</i>`, `<i>α</i>‐santalene`
+
+Other types:
+- As units: `10,000×<i>g</i>` (very rare)
+- regular terms: `<i>Error bars</i>` (only one)
+
+Italic (`<i>` and `<em>`) is very commonly used with `<sub>`.
+- `P<sub><i>TEF1</i></sub>‐P<sub><i>PGK1</i></sub>`
+- `<em>teII</em><sub><em>srf</em></sub>`
+- `P<sub><em>TEF1</em></sub>`
+
+Very rarely with `<sup>`:
+- `<i>neo</i><sup><i>r</i></sup>`
+
+One caveat: italic can be used *very extensively* on a long
+formula. In such case, it can introduce noise, we might consider to
+filter out italizing short phrases, or italic phrases that are very
+densely located. E.g.:
+
+```
+(<em>F</em><sup><em>−</em></sup><em>mcrA</em>
+Δ(<em>mrr-hsdRMS-mcrBC</em>) <em>φ</em>80<em>lacZ</em>Δ<em>M1</em>5
+Δ<em>lacX</em>74 <em>recA</em>1 <em>endA</em>1 <em>araD</em>139
+Δ(<em>ara, leu</em>)7697 <em>galU galK
+λ</em><sup><em>−</em></sup><em>rpsL nupG</em>)
+
+<em>gyrA</em>96, <em>thi</em>-1,
+<em>hsdR</em>17(r<sub>K</sub>−m<sub>K+</sub>), <em>supE</em>44
+<em>relA</em>1, Δ(<em>lac-proAB</em>), [F´<em>traD</em>36
+<em>proABlaql</em><sup>q</sup><em>Z</em>Δ<em>M</em>15])
+```
+
 
 ## subscript-related
 
