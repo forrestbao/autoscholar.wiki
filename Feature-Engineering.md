@@ -1,22 +1,14 @@
 # Introduction
 This writing documents the feature engineering details with examples.
 
-Simple features:
-- Number of <i> <b> (tag features)
-- digits and floating point numbers
-- units
-- Upper case
-- Camel case
-- dash
-
-Finally, do normalization by TF-IDF (`feature_finalize`).
+<!-- Finally, do normalization by TF-IDF (`feature_finalize`). -->
 
 One thing to pay attention: there are many unicode, underline (` `)
-(some are supposed to be spaces), dash (`‐`, `–`). Don't forget to
-replace them.
+(some are supposed to be spaces), dash (`‐`, `–`). Verify that they
+are replaced in preprocessing step.
 
-
-Now, we begin talking about pattern-based features.
+## Tag features
+- Number of <i> <b> (tag features)
 
 ## subscript-related
 
@@ -469,11 +461,12 @@ very rarely it is just a reference number:
 
 ## Number
 
-floating numbers, percentage
-
-- `64.1 %`
-- `100 %`
-- `∼30 %`
+- floating numbers, percentage
+  - `64.1 %`
+  - `100 %`
+  - `∼30 %`
+- integer numbers
+- scitific numbers: as discussed in `<sup>` section.
 
 ## Places & Agent
 
